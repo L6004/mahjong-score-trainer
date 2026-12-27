@@ -342,6 +342,158 @@ export const ScoringGuide: React.FC = () => {
           </table>
         </div>
       </section>
+
+      {/* Section 4: Ryukyoku (Draws), Riichi Sticks & Abortive Draws */}
+      <section className="doc-section">
+        <div className="doc-section-title">
+          <span className="sec-num">04</span>
+          <h3>流局听牌支付、立直供托棒与特殊流局规则</h3>
+        </div>
+
+        {/* 4.1 荒牌流局听牌支付 */}
+        <div className="doc-tables-two">
+          <div className="doc-table-wrap">
+            <h4>荒牌流局 · 听牌罚符（诺听罚符）</h4>
+            <table className="doc-table">
+              <thead>
+                <tr>
+                  <th>听牌人数</th>
+                  <th>听牌者收入</th>
+                  <th>未听牌者支付</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>全员听牌（4 听 0 不听）</strong></td>
+                  <td>0 点</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td><strong>1 人听牌（1 听 3 不听）</strong></td>
+                  <td>+3000 点</td>
+                  <td>每人 -1000 点</td>
+                </tr>
+                <tr>
+                  <td><strong>2 人听牌（2 听 2 不听）</strong></td>
+                  <td>每人 +1500 点</td>
+                  <td>每人 -1500 点</td>
+                </tr>
+                <tr>
+                  <td><strong>3 人听牌（3 听 1 不听）</strong></td>
+                  <td>每人 +1000 点</td>
+                  <td>-3000 点</td>
+                </tr>
+                <tr>
+                  <td><strong>全员不听（0 听 4 不听）</strong></td>
+                  <td>—</td>
+                  <td>0 点</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="doc-table-wrap">
+            <h4>当局立直点棒（供托棒）结算规则</h4>
+            <table className="doc-table">
+              <thead>
+                <tr>
+                  <th>局末情形</th>
+                  <th>1000 点立直供托棒去向</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>立直宣言牌放铳</strong></td>
+                  <td>立直不成立，该 1000 点<strong>不放出</strong>（放铳者不额外损失立直棒）</td>
+                </tr>
+                <tr>
+                  <td><strong>正常一家和牌</strong></td>
+                  <td>桌面全部立直棒（含前局滚存）全部归<strong>和牌者</strong>所有</td>
+                </tr>
+                <tr>
+                  <td><strong>一炮双响 / 三响</strong></td>
+                  <td>主流规则归<strong>头跳</strong>（放铳者逆时针方向首位和牌者）所有</td>
+                </tr>
+                <tr>
+                  <td><strong>荒牌流局 / 途中流局</strong></td>
+                  <td><strong>绝不退还给立直者！</strong>全部保留滚存至下一局，由下一位和牌者一并领走</td>
+                </tr>
+                <tr>
+                  <td><strong>终局（All Last）流局</strong></td>
+                  <td>不再加赛时，主流规则（雀魂/天凤）归<strong>最终一位</strong>；部分线下规则作废</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="doc-tip-banner" style={{ marginBottom: 18 }}>
+          <strong>荒牌流局与连庄要点：</strong>
+          <ul>
+            <li><strong>形式听牌有效：</strong>无役听牌、振听听牌均计为听牌；但<strong>纯空听</strong>（所听牌 4 张全部在自己手牌中）不计为听牌。</li>
+            <li><strong>连庄与本场变化：</strong>荒牌流局时，<strong>庄家听牌则连庄，庄家不听则流庄（下家坐庄）</strong>；无论连庄还是流庄，<strong>本场数均 +1</strong>。</li>
+            <li><strong>立直条件提醒：</strong>宣言立直通常要求持有点数 ≥ 1000 点且牌山剩余可摸牌 ≥ 4 张（确保每人至少再摸 1 巡）。</li>
+          </ul>
+        </div>
+
+        {/* 4.2 流局满贯 */}
+        <div className="callout-box" style={{ marginBottom: 18 }}>
+          <strong>流局满贯（流し満貫）</strong>
+          <span>
+            荒牌流局时，若某玩家整个牌河（舍牌）<strong>全部由幺九牌（1、9）或字牌构成</strong>，且<strong>没有任何一张舍牌被他家吃、碰、明杠</strong>（自己副露不影响成立），即达成流局满贯！结算时视为<strong>自摸满贯</strong>（子家收 2000/4000，亲家收 4000 ALL），<strong>取代常规听牌罚符</strong>。按主流规则（雀魂/天凤），流局满贯不计本场棒、不收桌面立直棒（立直棒继续滚存至下一局），庄家连庄与否仍以听牌状态判定，本场数 +1。
+          </span>
+        </div>
+
+        {/* 4.3 途中流局 */}
+        <div className="doc-table-wrap">
+          <h4>中途流局（途中流局）规则一览</h4>
+          <table className="doc-table">
+            <thead>
+              <tr>
+                <th>途中流局类型</th>
+                <th>触发条件</th>
+                <th>说明与注意事项</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>九种九牌</strong></td>
+                <td>第一巡无人鸣牌（吃/碰/杠）前，自己在首次摸牌后手牌中含 <strong>9 种及以上不同的幺九/字牌</strong></td>
+                <td>由该玩家<strong>自主选择</strong>是否宣言流局（也可不流局继续做国士无双）</td>
+              </tr>
+              <tr>
+                <td><strong>四杠散了</strong></td>
+                <td>同一局内由 <strong>2 名及以上玩家</strong> 累计开出第 4 次杠，且未触发抢杠或岭上开花</td>
+                <td>若 4 杠全由<strong>同一人</strong>开出则不流局（可冲刺四杠子），且此时禁止任何人开第 5 杠</td>
+              </tr>
+              <tr>
+                <td><strong>四风连打</strong></td>
+                <td>第一巡无人鸣牌前，四家连续打出完全相同的风牌（如四张东）</td>
+                <td>第四张相同风牌打出后立即流局</td>
+              </tr>
+              <tr>
+                <td><strong>四家立直</strong></td>
+                <td>四名玩家全部宣言立直，且第四家立直宣言牌未放铳</td>
+                <td>四根立直棒全部<strong>保留滚存至下一局</strong>（部分比赛规则不设四家立直）</td>
+              </tr>
+              <tr>
+                <td><strong>三家和了</strong></td>
+                <td>一家放铳同时被其余三家宣言荣和</td>
+                <td>天凤等规则触发流局；雀魂等规则允许三响同时结算不流局</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div className="doc-tip-banner">
+          <strong>所有中途流局的统一结算：</strong>
+          <ul>
+            <li>不进行听牌罚符结算（无需摊牌查听牌）；</li>
+            <li>庄家<strong>连庄</strong>，且<strong>本场数 +1</strong>；</li>
+            <li>本局已放出的<strong>立直供托棒不退还</strong>，全部滚存至下一局。</li>
+          </ul>
+        </div>
+      </section>
     </div>
   );
 };

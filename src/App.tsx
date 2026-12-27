@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { BookOpen, Calculator, Download, ScrollText } from 'lucide-react';
+import { BookOpen, Calculator, Download, ScanSearch, ScrollText } from 'lucide-react';
 import { PracticeArena } from './components/PracticeArena';
+import { HandChecker } from './components/HandChecker';
 import { YakuEncyclopedia } from './components/YakuEncyclopedia';
 import { ScoringGuide } from './components/ScoringGuide';
 import { MahjongTile } from './components/MahjongTile';
 
-type NavTab = 'practice' | 'yaku' | 'guide';
+type NavTab = 'practice' | 'checker' | 'yaku' | 'guide';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -66,6 +67,14 @@ export const App: React.FC = () => {
               </button>
               <button
                 type="button"
+                className={`nav-tab ${activeTab === 'checker' ? 'is-active' : ''}`}
+                onClick={() => handleTabChange('checker')}
+              >
+                <ScanSearch size={17} />
+                <span>现场算点</span>
+              </button>
+              <button
+                type="button"
                 className={`nav-tab ${activeTab === 'yaku' ? 'is-active' : ''}`}
                 onClick={() => handleTabChange('yaku')}
               >
@@ -104,6 +113,12 @@ export const App: React.FC = () => {
             onToggleLocalYaku={setIncludeLocalYaku}
           />
         )}
+        {activeTab === 'checker' && (
+          <HandChecker
+            includeLocalYaku={includeLocalYaku}
+            onToggleLocalYaku={setIncludeLocalYaku}
+          />
+        )}
         {activeTab === 'yaku' && <YakuEncyclopedia includeLocalYaku={includeLocalYaku} />}
         {activeTab === 'guide' && <ScoringGuide />}
       </main>
@@ -119,15 +134,23 @@ export const App: React.FC = () => {
           className={`mobile-tab ${activeTab === 'practice' ? 'is-active' : ''}`}
           onClick={() => handleTabChange('practice')}
         >
-          <Calculator size={20} />
+          <Calculator size={19} />
           <span>点数训练</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-tab ${activeTab === 'checker' ? 'is-active' : ''}`}
+          onClick={() => handleTabChange('checker')}
+        >
+          <ScanSearch size={19} />
+          <span>现场算点</span>
         </button>
         <button
           type="button"
           className={`mobile-tab ${activeTab === 'yaku' ? 'is-active' : ''}`}
           onClick={() => handleTabChange('yaku')}
         >
-          <ScrollText size={20} />
+          <ScrollText size={19} />
           <span>役种图鉴</span>
         </button>
         <button
@@ -135,8 +158,8 @@ export const App: React.FC = () => {
           className={`mobile-tab ${activeTab === 'guide' ? 'is-active' : ''}`}
           onClick={() => handleTabChange('guide')}
         >
-          <BookOpen size={20} />
-          <span>符番点数表</span>
+          <BookOpen size={19} />
+          <span>规则点数</span>
         </button>
       </nav>
     </div>
